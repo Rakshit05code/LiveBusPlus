@@ -1,8 +1,32 @@
+# .DS_Store
+# node_modules
+# .idea
+# package-lock.json
+# /build
+# .vscode/
+# .idea/
+# vite.config.*s.*
+
+# OS / Editor files
 .DS_Store
-node_modules
-.idea
-package-lock.json
-/build
 .vscode/
 .idea/
+
+# Node modules
+node_modules/
+
+# Build outputs
+/build
+/dist
+
+# Package locks (optional)
+package-lock.json
+yarn.lock
+
+# Vite temporary / config files
 vite.config.*s.*
+
+# Environment variables
+.env
+
+node_modules
