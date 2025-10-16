@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core System Colors */
+    --color-background: #FFFFFF; /* white */
+    --color-foreground: #1A1D23; /* gray-900 */
+    --color-border: #E5E7EB; /* gray-200 */
+    --color-input: #FFFFFF; /* white */
+    --color-ring: #0066FF; /* blue-600 */
+    
+    /* Card & Surface Colors */
+    --color-card: #FFFFFF; /* white */
+    --color-card-foreground: #1A1D23; /* gray-900 */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #1A1D23; /* gray-900 */
+    --color-muted: #F8F9FA; /* gray-50 */
+    --color-muted-foreground: #6B7280; /* gray-500 */
+    
+    /* Brand Colors */
+    --color-primary: #0066FF; /* blue-600 */
+    --color-primary-foreground: #FFFFFF; /* white */
+    --color-secondary: #00B4D8; /* sky-500 */
+    --color-secondary-foreground: #FFFFFF; /* white */
+    
+    /* Action & State Colors */
+    --color-accent: #FF6B35; /* orange-500 */
+    --color-accent-foreground: #FFFFFF; /* white */
+    --color-destructive: #EF4444; /* red-500 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Status Colors */
+    --color-success: #10B981; /* emerald-500 */
+    --color-success-foreground: #FFFFFF; /* white */
+    --color-warning: #F59E0B; /* amber-500 */
+    --color-warning-foreground: #FFFFFF; /* white */
+    --color-error: #EF4444; /* red-500 */
+    --color-error-foreground: #FFFFFF; /* white */
+    
+    /* Extended Brand Palette */
+    --color-trust-builder: #4A90E2; /* blue-500 */
+    --color-trust-builder-foreground: #FFFFFF; /* white */
+    --color-transit-green: #00CC88; /* emerald-400 */
+    --color-transit-green-foreground: #FFFFFF; /* white */
+    --color-action-blue: #0052CC; /* blue-700 */
+    --color-action-blue-foreground: #FFFFFF; /* white */
+    
+    /* Text Hierarchy */
+    --color-text-primary: #1A1D23; /* gray-900 */
+    --color-text-secondary: #6B7280; /* gray-500 */
+    
+    /* Pulse Animation Variables */
+    --pulse-intensity: 1.08;
+    --pulse-duration: 2.5s;
+    
+    /* Spacing System */
+    --spacing-xs: 0.5rem; /* 8px */
+    --spacing-sm: 0.75rem; /* 12px */
+    --spacing-md: 1rem; /* 16px */
+    --spacing-lg: 1.5rem; /* 24px */
+    --spacing-xl: 2rem; /* 32px */
+    --spacing-2xl: 3rem; /* 48px */
+    --spacing-3xl: 4rem; /* 64px */
+    
+    /* Shadow System */
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-elevation: 0 4px 12px rgba(0, 102, 255, 0.15);
+    --shadow-brand: 0 8px 32px rgba(0, 102, 255, 0.15);
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Typography System */
+  .font-display {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+  }
+  
+  .font-heading {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+  }
+  
+  .font-body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+  }
+  
+  .font-medium {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  }
+}
+
+@layer components {
+  /* Pulse Animation System */
+  .pulse-live {
+    animation: livePulse var(--pulse-duration) ease-in-out infinite;
+  }
+  
+  @keyframes livePulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(var(--pulse-intensity));
+      opacity: 1;
+    }
+  }
+  
+  /* Route Flow Animation */
+  .route-trace {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: traceRoute 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  
+  @keyframes traceRoute {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  /* Community Heartbeat */
+  .heartbeat-indicator {
+    animation: heartbeat 2s ease-in-out infinite;
+  }
+  
+  @keyframes heartbeat {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+  
+  /* Conductor Hero Spotlight */
+  .hero-reveal {
+    transform: rotateY(-15deg);
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hero-reveal.in-view {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+  
+  /* Journey Confidence Builder */
+  .confidence-reveal {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+    transition: clip-path 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  
+  .confidence-reveal.revealed {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  
+  /* Mobile Touch Optimization */
+  .touch-optimized {
+    touch-action: manipulation;
+    transition: transform 0.1s ease-out;
+  }
+  
+  .touch-optimized:active {
+    transform: scale(0.98);
+  }
+  
+  /* Brand Elevation System */
+  .elevation-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .elevation-brand {
+    box-shadow: var(--shadow-brand);
+  }
+  
+  .elevation-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .elevation-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevation);
+  }
+}
+
+@layer utilities {
+  /* Accessibility Utilities */
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-live,
+    .route-trace,
+    .heartbeat-indicator,
+    .hero-reveal,
+    .confidence-reveal {
+      animation: none;
+      transition: opacity 0.3s ease, color 0.3s ease;
+    }
+  }
+  
+  /* Touch Target Optimization */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Brand Spacing Utilities */
+  .space-brand-xs { margin: var(--spacing-xs); }
+  .space-brand-sm { margin: var(--spacing-sm); }
+  .space-brand-md { margin: var(--spacing-md); }
+  .space-brand-lg { margin: var(--spacing-lg); }
+  .space-brand-xl { margin: var(--spacing-xl); }
+  .space-brand-2xl { margin: var(--spacing-2xl); }
+  .space-brand-3xl { margin: var(--spacing-3xl); }
+  
+  /* Conversion Optimization */
+  .cta-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevation);
+  }
+  
+  /* Grid System for Transit Layout */
+  .transit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+  }
+  
+  .route-grid {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--spacing-md);
+    align-items: center;
+  }
+}
